@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>تخرج فطومتي</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+body {
+font-family: 'Tajawal', sans-serif;
+background-color: #0f172a;
+overflow: hidden;
+touch-action: none;
+}
+.glow-text {
+text-shadow: 0 0 10px rgba(236, 72, 153, 0.8), 0 0 20px rgba(236, 72, 153, 0.5);
+}
+.glow-button {
+box-shadow: 0 0 20px rgba(236, 72, 153, 0.6), 0 0 40px rgba(168, 85, 247, 0.6);
+}
+@keyframes float {
+0%, 100% { transform: translateY(0) scale(1); }
+50% { transform: translateY(-20px) scale(1.1); }
+}
+.floating {
+animation: float 4s ease-in-out infinite;
+}
+.particle {
+position: absolute;
+border-radius: 50%;
+pointer-events: none;
+animation: fall linear infinite;
+}
+@keyframes fall {
+0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+.visualizer-bar {
+width: 8px;
+background: linear-gradient(to top, #ec4899, #a855f7);
+border-radius: 4px;
+animation: bounce infinite alternate ease-in;
+}
+@keyframes bounce {
+0% { height: 10px; }
+100% { height: 60px; }
+}
+.delay-1 { animation-delay: 0.1s; animation-duration: 0.4s; }
+.delay-2 { animation-delay: 0.2s; animation-duration: 0.5s; }
+.delay-3 { animation-delay: 0.3s; animation-duration: 0.3s; }
+.delay-4 { animation-delay: 0.4s; animation-duration: 0.6s; }
+.delay-5 { animation-delay: 0.5s; animation-duration: 0.4s; }
+.delay-6 { animation-delay: 0.6s; animation-duration: 0.5s; }
+.delay-7 { animation-delay: 0.7s; animation-duration: 0.3s; }
+.delay-8 { animation-delay: 0.8s; animation-duration: 0.6s; }
+</style>
+</head>
+<body class="text-white h-screen w-full relative">
+<div id="introScreen" class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 z-50 transition-opacity duration-1000">
+<button id="enterBtn" class="glow-button floating bg-gradient-to-r from-pink-500 to-purple-600 text-white text-2xl md:text-3xl font-black py-4 px-10 rounded-full border-2 border-white/20 active:scale-95 transition-transform">
+ادخلي فطومتي حلوه
+</button>
+</div>
+<div id="mainScreen" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-black via-slate-900 to-purple-950 z-40 p-4">
+<div id="particlesContainer" class="absolute inset-0 overflow-hidden z-0"></div>
+<div class="z-10 text-center flex flex-col gap-6 max-w-md">
+<h1 class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400 glow-text opacity-0 transition-opacity duration-1000 translate-y-4" id="text1">
+مبارك تخرجك يا أجمل من رأت عيني
+</h1>
+<p class="text-xl md:text-2xl text-pink-100 font-bold opacity-0 transition-opacity duration-1000 translate-y-4 leading-relaxed" id="text2">
+اليوم تبتسم السماء لفرحك وتتراقص النجوم احتفالا بك
+</p>
+<p class="text-xl md:text-2xl text-purple-200 font-bold opacity-0 transition-opacity duration-1000 translate-y-4 leading-relaxed" id="text3">
+مرحلة ثالث متوسط مضت وانقضت وتكللت بالنجاح الباهر
+</p>
+<p class="text-2xl md:text-3xl text-white font-black opacity-0 transition-opacity duration-1000 translate-y-4 glow-text mt-4" id="text4">
+أنت فخر الأيام وزهرة العمر
+</p>
+<p class="text-lg md:text-xl text-pink-200 font-bold opacity-0 transition-opacity duration-1000 translate-y-4 leading-relaxed" id="text5">
+أتمنى لك مستقبلا مشرقا كروحك الجميلة
+حياتك القادمة مليئة بالحب والنجاح يا فطومتي
+</p>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-24 flex items-end justify-center gap-1 pb-4 z-10 opacity-0 transition-opacity duration-1000" id="visualizer">
+<div class="visualizer-bar delay-1"></div>
+<div class="visualizer-bar delay-2"></div>
+<div class="visualizer-bar delay-3"></div>
+<div class="visualizer-bar delay-4"></div>
+<div class="visualizer-bar delay-5"></div>
+<div class="visualizer-bar delay-6"></div>
+<div class="visualizer-bar delay-7"></div>
+<div class="visualizer-bar delay-8"></div>
+<div class="visualizer-bar delay-1"></div>
+<div class="visualizer-bar delay-3"></div>
+<div class="visualizer-bar delay-5"></div>
+<div class="visualizer-bar delay-2"></div>
+</div>
+</div>
+<audio id="bgMusic" loop preload="none">
+<source src="muisc.mp3" type="audio/mpeg">
+</audio>
+<script>
+const colors = ['#ec4899', '#a855f7', '#d8b4fe', '#fbcfe8', '#ffffff']
+function createParticle() {
+const container = document.getElementById('particlesContainer')
+const particle = document.createElement('div')
+particle.classList.add('particle')
+const size = Math.random() * 8 + 4
+particle.style.width = size + 'px'
+particle.style.height = size + 'px'
+particle.style.background = colors[Math.floor(Math.random() * colors.length)]
+particle.style.left = Math.random() * 100 + 'vw'
+particle.style.animationDuration = Math.random() * 3 + 2 + 's'
+particle.style.opacity = Math.random()
+container.appendChild(particle)
+setTimeout(() => {
+particle.remove()
+}, 5000)
+}
+document.getElementById('enterBtn').addEventListener('click', () => {
+const audio = document.getElementById('bgMusic')
+try {
+const playPromise = audio.play()
+if (playPromise !== undefined) {
+playPromise.catch(() => {})
+}
+} catch (e) {}
+const intro = document.getElementById('introScreen')
+const main = document.getElementById('mainScreen')
+intro.style.opacity = '0'
+setTimeout(() => {
+intro.classList.add('hidden')
+main.classList.remove('hidden')
+setInterval(createParticle, 50)
+const texts = ['text1', 'text2', 'text3', 'text4', 'text5', 'visualizer']
+texts.forEach((id, index) => {
+setTimeout(() => {
+const el = document.getElementById(id)
+el.style.opacity = '1'
+el.style.transform = 'translateY(0)'
+}, index * 1200 + 500)
+})
+}, 1000)
+})
+</script>
+</body>
+</html>
